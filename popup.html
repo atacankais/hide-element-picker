@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hide Element Picker</title>
+  <style>
+    :root {
+      --bg: #ffffff; --fg: #111827; --muted: #6b7280; --line: #e5e7eb;
+      --btn: #dc2626; --btn-fg: #ffffff; --chip: #f3f4f6;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #1f2937; --fg: #f3f4f6; --muted: #9ca3af; --line: #374151; --chip: #111827; }
+    }
+    body { margin: 0; width: 340px; background: var(--bg); color: var(--fg); font: 13px system-ui, sans-serif; }
+    main { padding: 14px; }
+    h1 { font-size: 15px; margin: 0 0 2px; }
+    .host { color: var(--muted); margin-bottom: 12px; word-break: break-all; }
+    button { font: inherit; cursor: pointer; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--fg); padding: 5px 10px; }
+    button.primary { width: 100%; background: var(--btn); color: var(--btn-fg); border-color: var(--btn); padding: 9px; font-weight: 600; }
+    h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 16px 0 6px; display: flex; justify-content: space-between; align-items: center; }
+    ul { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow-y: auto; }
+    li { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+    code { flex: 1; font-size: 11px; background: var(--chip); padding: 3px 6px; border-radius: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .empty, .error { color: var(--muted); padding: 6px 0; }
+    .error { color: #dc2626; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Hide Element Picker</h1>
+  <div class="host" id="host"></div>
+
+  <div id="error" class="error" hidden></div>
+
+  <div id="content" hidden>
+    <button class="primary" id="pick">Pick elements to hide</button>
+
+    <h2><span>Hidden elements</span><button id="clear" hidden>Restore all</button></h2>
+    <div class="empty" id="empty">Nothing hidden on this site yet.</div>
+    <ul id="list"></ul>
+  </div>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Hide Element Picker",
+  "version": "1.0.0",
+  "description": "Click any element on a web page to hide it. Your choices are saved per website.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Hide Element Picker"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
